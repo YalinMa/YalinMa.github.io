@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yalin Ma AI 作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* 布局思路：像一份带证据的测试报告。左对齐单栏，每个项目 = 结论 + 可点击的证据 + 数字 */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --sunken:#e8ece7;
+  --ink:#16211d; --muted:#5b6862; --line:#d3dad4;
+  --accent:#0d6b58; --accent-soft:#d9ebe5; --mark:#b86a12; --mark-soft:#f6e7cf;
+  --display:"Noto Serif SC","Songti SC","STSong",serif;
+  --body:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101715; --surface:#18211e; --sunken:#0b100f;
+    --ink:#e6ece8; --muted:#9aa8a1; --line:#2c3833;
+    --accent:#5cc7ad; --accent-soft:#1b332d; --mark:#e3a857; --mark-soft:#3a2d18;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101715; --surface:#18211e; --sunken:#0b100f;
+  --ink:#e6ece8; --muted:#9aa8a1; --line:#2c3833;
+  --accent:#5cc7ad; --accent-soft:#1b332d; --mark:#e3a857; --mark-soft:#3a2d18;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* 顶部导航 */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+.nav b{font-family:var(--display);font-size:16px;margin-right:auto}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--accent)}
+
+/* 开场 */
+.intro{padding:56px 0 40px}
+.intro h1{font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.25;margin:0 0 16px;text-wrap:balance;max-width:20em}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.intro p{max-width:40em;color:var(--muted);margin:0 0 28px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.facts div{padding:18px 20px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts .num{font-size:28px;font-weight:600;color:var(--accent);line-height:1.2}
+.facts span{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px}
+@media (max-width:720px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* 项目区块 */
+section{padding:48px 0;border-top:1px solid var(--line)}
+.tag{font-family:var(--mono);font-size:12px;color:var(--mark);letter-spacing:.04em}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(24px,3.4vw,32px);line-height:1.3;margin:6px 0 10px;text-wrap:balance}
+h3{font-size:15px;margin:32px 0 12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.lede{max-width:42em;margin:0 0 8px}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0 0}
+.meta a{font-family:var(--mono)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface)}
+
+/* 对话回放 */
+.demo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.demo-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);background:var(--sunken)}
+.demo-head button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 10px;font-size:13px}
+.chat{padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.msg{max-width:88%;padding:9px 13px;border-radius:12px;font-size:14.5px;line-height:1.65;text-align:left;border:1px solid transparent;background:var(--sunken)}
+.msg small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--surface)}
+.msg.user small{color:inherit;opacity:.75}
+.msg.human{background:var(--mark-soft)}
+.msg.sys{align-self:center;max-width:100%;font-size:12.5px;color:var(--muted);background:none;border:1px dashed var(--line);padding:3px 12px;border-radius:99px}
+button.msg{cursor:pointer}
+button.msg:hover{border-color:var(--accent)}
+button.msg.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.cite{display:inline-block;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:0 7px;border-radius:4px;margin-top:4px}
+.confirm{border:1px solid var(--mark);border-radius:10px;padding:12px 14px;background:var(--mark-soft);font-size:14px;max-width:88%}
+.confirm dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 10px;font-size:13px}
+.confirm dt{color:var(--muted)} .confirm dd{margin:0}
+.confirm button{background:var(--mark);color:#fff;border:0;border-radius:6px;padding:5px 16px;font-weight:600}
+.confirm button[disabled]{opacity:.55;cursor:default}
+.demo{background:var(--bg)}.chat{background:var(--surface);border-right:1px solid var(--line)}
+.trace{padding:16px 18px;min-width:0;position:sticky;top:52px;align-self:start}
+.trace h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:600}
+.trace .t-title{font-family:var(--display);font-size:18px;margin:0 0 10px;line-height:1.4}
+.trace ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.trace li{font-size:13.5px;line-height:1.6;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.trace li b{display:block;font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:600}
+.trace .why{margin:12px 0 0;font-size:13px;color:var(--muted);border-left:3px solid var(--mark);padding-left:10px}
+@media (max-width:760px){.demo{grid-template-columns:1fr}.trace{position:static;border-top:1px solid var(--line)}.chat{border-right:0}}
+
+/* 版本迭代 */
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font-family:var(--mono);font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 14px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.panel{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px 20px;display:grid;grid-template-columns:1fr 1.4fr;gap:8px 28px}
+.panel div span{display:block;font-size:12px;color:var(--muted)}
+.panel p{margin:2px 0 0;font-size:14.5px}
+@media (max-width:720px){.panel{grid-template-columns:1fr}}
+
+/* 截图 */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.shots button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);text-align:left}
+.shots button:hover{border-color:var(--accent)}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.shots span{display:block;font-size:12.5px;color:var(--muted);padding:6px 10px;line-height:1.5}
+.lightbox{position:fixed;inset:0;z-index:20;background:rgba(8,12,11,.86);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:10px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:82vh;border-radius:6px}
+.lightbox p{color:#e6ece8;font-size:14px;margin:0}
+.lightbox button{position:absolute;top:14px;right:18px;background:none;border:1px solid #6b7a73;color:#e6ece8;border-radius:6px;padding:2px 12px}
+
+/* RAG 对比 */
+.rag{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px 20px}
+.bars{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.bar{display:grid;grid-template-columns:170px 1fr 52px;gap:12px;align-items:center;border:0;background:none;padding:5px 6px;border-radius:6px;text-align:left;font-size:14px}
+.bar:hover{background:var(--sunken)}
+.bar i{display:block;height:18px;border-radius:3px;background:var(--line);position:relative}
+.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--muted);border-radius:3px;opacity:.5}
+.bar[aria-pressed="true"]{background:var(--accent-soft);font-weight:600}
+.bar[aria-pressed="true"] i::after{background:var(--accent);opacity:1}
+.bar .num{text-align:right}
+.axis{font-size:12px;color:var(--muted);margin:0 0 6px 6px}
+.pipe{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px;padding:0;list-style:none}
+.pipe li{font-size:13px;padding:3px 10px;border-radius:6px;border:1px dashed var(--line);color:var(--muted)}
+.pipe li.lit{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
+.pipe li.new{border-color:var(--mark);background:var(--mark-soft)}
+.stats{display:flex;gap:12px 32px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.stats div span{display:block;font-size:12px;color:var(--muted)}
+.stats .num{font-size:20px;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:46em}
+@media (max-width:560px){.bar{grid-template-columns:1fr 44px}.bar i{grid-column:1/-1;order:3}}
+
+/* 其他实践 */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card h4{margin:0;font-family:var(--display);font-size:18px;line-height:1.4}
+.card p{margin:0;font-size:14.5px}
+.card ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.card .big{font-size:24px;font-weight:600;color:var(--accent)}
+.card .foot{margin-top:auto;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.scroll{overflow-x:auto}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:12px}
+td.best{color:var(--accent);font-weight:600}
+td.bad{color:var(--mark);font-weight:600}
+footer{border-top:1px solid var(--line);padding:32px 0 56px;font-size:14px;color:var(--muted)}
+
+/* YouTube 频道预览 */
+.yt{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;margin-top:20px}
+.yt-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 16px;font-size:13px;color:var(--muted);background:var(--sunken);border-bottom:1px solid var(--line)}
+.yt-banner{width:100%;aspect-ratio:1600/264;object-fit:cover}
+.yt-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px 20px 14px}
+.yt-head img{width:84px;height:84px;border-radius:50%;flex:none}
+.yt-head div{flex:1;min-width:220px}
+.yt-head b{font-size:24px;line-height:1.2;display:block}
+.yt-head span{font-size:13.5px;color:var(--muted);display:block}
+.yt-head p{margin:4px 0 0;font-size:14px;max-width:44em}
+.yt-open{background:var(--ink);color:var(--bg);text-decoration:none;border-radius:99px;padding:6px 18px;font-size:14px;font-weight:600;white-space:nowrap}
+.yt-sub{padding:0 20px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line)}
+.yt-sub span{display:inline-block;padding:6px 0;border-bottom:2px solid var(--ink)}
+.yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px 14px;padding:16px 20px 20px}
+.yt-grid a,.yt-grid>div{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-width:0}
+.yt-grid figure{margin:0;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.yt-grid figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.yt-grid figcaption{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.82);color:#fff;font-size:11.5px;padding:0 5px;border-radius:4px;font-family:var(--mono)}
+.yt-grid strong{font-size:14px;line-height:1.45;font-weight:600}
+.yt-grid a:hover strong{color:var(--accent)}
+.yt-grid small{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <b>Yalin Ma</b>
+  <a href="#agent">售后 Agent</a>
+  <a href="#rag">企业知识库</a>
+  <a href="#workflows">工作流与应用</a>
+  <a href="#content">内容管线</a>
+  <a href="https://github.com/YalinMa">GitHub</a>
+</div></nav>
+
+<header class="intro"><div class="wrap">
+  <h1>我做能上线的 AI 应用，<br><em>并用评测数据证明它没答错</em>。</h1>
+  <p>独立完成从产品定义、Agent 与 RAG 实现到评测闭环的全过程。下面每个项目都可以点开看：它怎么工作、我发现了什么问题、数字从哪里来。</p>
+  <div class="facts">
+    <div><b class="num">58</b><span>段多轮对话评测集，把关售后 Agent 的每一版</span></div>
+    <div><b class="num">87→97%</b><span>知识库问答通过率，39 题独立测试集</span></div>
+    <div><b class="num">40</b><span>个开源可运行工作流，29 个免 Key</span></div>
+    <div><b class="num">3</b><span>款独立上架应用：iOS、Mac、Chrome</span></div>
+  </div>
+</div></header>
+
+<!-- ============ 项目一 ============ -->
+<section id="agent"><div class="wrap">
+  <div class="tag">项目 01 · AGENT / MCP / 评测</div>
+  <h2>林间优选 · 电商售后客服 Agent</h2>
+  <p class="lede">不依赖 Agent 框架，从零手写。能查订单和物流，按售后政策回答并注明条款，用户点击确认后才代办退换货，遇到投诉转人工，人工处理完再平滑交还 AI。</p>
+  <div class="meta"><span>独立设计与实现</span><a href="https://github.com/YalinMa/ecommerce-aftersales-agent">YalinMa/ecommerce-aftersales-agent</a></div>
+  <ul class="chips"><li>手写 agent loop</li><li>适配 7 家模型厂商</li><li>独立 MCP 服务</li><li>BM25 + 向量混合检索</li><li>规则检查 + 校准过的模型评分</li><li>人机协同</li></ul>
+
+  <h3>点一条消息，看它背后发生了什么</h3>
+  <div class="demo">
+    <div class="demo-head"><span>示意回放 · 按项目真实流程编写，订单与话术为示例数据</span><button id="replay" type="button">重新开始</button></div>
+    <div class="chat" id="chat"></div>
+    <aside class="trace" id="trace" aria-live="polite"></aside>
+  </div>
+
+  <h3>从 V0 到 V6：每一版最有代表性的一个发现</h3>
+  <div class="tabs" role="tablist" id="vtabs"></div>
+  <div class="panel" id="vpanel" role="tabpanel"></div>
+
+  <h3>真实界面</h3>
+  <div class="shots">
+    <button type="button" data-src="img/shop-handoff.jpg"><img src="img/shop-handoff.jpg" alt="商城前台在线客服"><span>商城前台：AI 查完物流后转人工</span></button>
+    <button type="button" data-src="img/console.jpg"><img src="img/console.jpg" alt="人工坐席工作台"><span>人工坐席工作台</span></button>
+    <button type="button" data-src="img/shop-human-to-ai.jpg"><img src="img/shop-human-to-ai.jpg" alt="交还 AI"><span>交还 AI 后，AI 记得人工说过什么</span></button>
+    <button type="button" data-src="img/eval-report.jpg"><img src="img/eval-report.jpg" alt="评测报告"><span>评测报告：自动检查 + 模型评分</span></button>
+  </div>
+</div></section>
+
+<!-- ============ 项目二 ============ -->
+<section id="rag"><div class="wrap">
+  <div class="tag">项目 02 · RAG / 混合检索 / 评测体系</div>
+  <h2>知源 · 企业 AI 知识库</h2>
+  <p class="lede">员工用自然语言提问，AI 只基于企业自己的制度文件作答。每条结论都能点开看到出自哪份文件、哪一页；资料不足时明确拒答，差评自动回流成评测题。</p>
+  <div class="meta"><span>独立设计与实现</span><a href="https://github.com/YalinMa/enterprise-ai-knowledge-base">YalinMa/enterprise-ai-knowledge-base</a></div>
+  <ul class="chips"><li>PDF / Word / Markdown 入库</li><li>引用定位到原文</li><li>拒答闸门</li><li>RRF 融合</li><li>Rerank</li><li>文档版本管理</li></ul>
+
+  <h3>点一种检索策略，看链路和成绩怎么变</h3>
+  <div class="rag">
+    <p class="axis">检索通过率（39 题独立测试集，未参与任何调参）</p>
+    <div class="bars" id="bars"></div>
+    <ul class="pipe" id="pipe"></ul>
+    <div class="stats" id="rstats"></div>
+  </div>
+  <p class="note">评测集覆盖 30 份文档、97 道题，其中故意加入旧版制度、适用范围不同的补充规定等干扰项。调参只看 58 题调参集，测试集只在最后跑一次。局限也写在项目里：测试集一道题就是 2.6 个百分点。</p>
+
+  <h3>真实界面</h3>
+  <div class="shots">
+    <button type="button" data-src="img/kb-03-chat.jpg"><img src="img/kb-03-chat.jpg" alt="AI 问答"><span>AI 问答：追问自动改写，结论带引用角标</span></button>
+    <button type="button" data-src="img/kb-04-citation.jpg"><img src="img/kb-04-citation.jpg" alt="引用原文"><span>点击引用查看原文</span></button>
+    <button type="button" data-src="img/kb-05-retrieval-detail.jpg"><img src="img/kb-05-retrieval-detail.jpg" alt="检索详情"><span>检索详情：各阶段耗时与分数</span></button>
+    <button type="button" data-src="img/kb-06-evals.jpg"><img src="img/kb-06-evals.jpg" alt="评测对比"><span>RAG 评测：多策略、多模型横向对比</span></button>
+  </div>
+
+  <h3>延伸：用自己的业务数据做 Embedding 选型</h3>
+  <div class="rag">
+    <div class="scroll"><table>
+      <thead><tr><th>方案</th><th>Hit@1</th><th>Hit@5</th><th>MRR</th><th>精确匹配题 Hit@5</th><th>拒答区分度</th><th>P50 延迟</th></tr></thead>
+      <tbody class="num">
+        <tr><td>Qwen text-embedding-v3</td><td>91%</td><td class="best">100%</td><td class="best">0.952</td><td>100%</td><td>0.963</td><td>218 ms</td></tr>
+        <tr><td>Qwen v4 + BM25（混合）</td><td class="best">92%</td><td>98%</td><td>0.945</td><td>75%</td><td class="best">0.980</td><td>194 ms</td></tr>
+        <tr><td>BM25（关键词基线）</td><td>90%</td><td>99%</td><td>0.940</td><td>100%</td><td>不适用</td><td class="best">0.2 ms</td></tr>
+        <tr><td>Qwen text-embedding-v4</td><td>91%</td><td>95%</td><td>0.935</td><td class="bad">25%</td><td class="best">0.980</td><td>184 ms</td></tr>
+        <tr><td>bge-small-zh-v1.5（本地）</td><td>81%</td><td>95%</td><td>0.872</td><td class="bad">25%</td><td>0.941</td><td>3.8 ms</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">结论：新版本不一定更好。v4 在文件编号、分机号这类精确匹配题上只答对 1/4，但它更擅长区分该拒答的问题。选型不能只看版本号，也不能只看一个指标。</p>
+  </div>
+</div></section>
+
+<!-- ============ 工作流与应用 ============ -->
+<section id="workflows"><div class="wrap">
+  <div class="tag">实践 03 · 开源沉淀与独立应用</div>
+  <h2>工作流开源与独立应用</h2>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card">
+      <span class="big num">20 + 20</span>
+      <h4>OpenClaw Cookbook 与 n8n Cookbook</h4>
+      <p>共 40 个可直接运行的 AI 工作流，其中 29 个不需要任何 Key。每个都配分步说明和真实运行输出，仓库带 CI 校验。</p>
+      <ul><li>AI 工单分流与人工审批恢复</li><li>子工作流复用</li><li>API 故障降级</li></ul>
+      <p class="foot"><a href="https://github.com/YalinMa/openclaw-cookbook">openclaw-cookbook</a> · <a href="https://github.com/YalinMa/n8n-cookbook">n8n-cookbook</a></p>
+    </div>
+    <div class="card">
+      <span class="big num">3 款上架</span>
+      <h4>用 AI 编程工具独立开发的应用</h4>
+      <p>从需求、开发到上架审核全部独立完成。</p>
+      <ul><li><b>PageTap</b>：翻页器（iOS / Mac）</li><li><b>Wallify</b>：壁纸应用（iOS / Mac）</li><li><b>Beside</b>：Chrome 侧边栏 Markdown 笔记，文件存在本地</li></ul>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="shots" style="display:block"><button type="button" data-src="img/beside.jpg" style="border:0;border-radius:0;width:100%"><img src="img/beside.jpg" alt="Beside 侧边栏笔记"><span>Beside：看网页时在侧边栏随手记，自动存成自己的 .md 文件</span></button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 内容管线 ============ -->
+<section id="content"><div class="wrap">
+  <div class="tag">实践 04 · 自动化内容增长实验</div>
+  <h2>从素材到成片、发布、数据分析的自动化管线</h2>
+  <p class="lede">基于 Claude Code 和 Codex 搭建，用真实播放数据验证，并根据数据做取舍。</p>
+  <div class="yt">
+    <div class="yt-bar"><span>YouTube 频道预览 · 点击封面打开对应视频</span><span>数据取自频道公开页面，2026-12-06</span></div>
+    <img class="yt-banner" src="img/yt-banner.jpg" alt="Paper Explained 频道横幅">
+    <div class="yt-head">
+      <img src="img/yt-avatar.jpg" alt="Paper Explained 头像">
+      <div>
+        <b>Paper Explained</b>
+        <span>@PaperExplainedTV · <span class="num" style="display:inline">381</span> 位订阅者 · <span class="num" style="display:inline">58</span> 个视频</span>
+        <p>每期一篇论文，用动画从头讲清它的核心想法：问题、方法、公式和实验。图表使用论文原始数据，每条视频配英文字幕并附原文链接。</p>
+      </div>
+      <a class="yt-open" href="https://www.youtube.com/@paperexplainedtv">打开频道</a>
+    </div>
+    <div class="yt-sub"><span>最受欢迎的视频</span></div>
+    <div class="yt-grid">
+      <a href="https://www.youtube.com/watch?v=dMWzOf9VwD4"><figure><img src="img/yt-v1.jpg" alt=""><figcaption>14:46</figcaption></figure><strong>Attention Is All You Need, Visually Explained | How Transformers Work</strong><small>1.5 万次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=ya0_dHe4pYI"><figure><img src="img/yt-v2.jpg" alt=""><figcaption>16:10</figcaption></figure><strong>Train Your Own ChatGPT for $92 | Small Language Models &amp; nanochat Explained</strong><small>580 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=qT4SXTItrLI"><figure><img src="img/yt-v3.jpg" alt=""><figcaption>16:01</figcaption></figure><strong>One Straight Line Predicts How Good an AI Will Be | Scaling Laws Explained</strong><small>373 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=J0dSLLD-fIQ"><figure><img src="img/yt-v4.jpg" alt=""><figcaption>14:20</figcaption></figure><strong>BERT Explained Visually | How Masked Language Models Learned to Read Both Ways</strong><small>369 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=SA-5Vjof3t8"><figure><img src="img/yt-v5.jpg" alt=""><figcaption>16:10</figcaption></figure><strong>How a Trillion-Parameter Model Uses Only a Sliver of Itself | Mixture of Experts Explained</strong><small>247 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=insHgcdKhrM"><figure><img src="img/yt-v6.jpg" alt=""><figcaption>14:51</figcaption></figure><strong>RoPE Explained Visually | Rotary Position Embedding (RoFormer)</strong><small>226 次观看</small></a>
+    </div>
+  </div>
+  <div class="yt">
+    <div class="yt-bar"><span>抖音账号预览</span><span>粉丝、获赞、作品数取自公开主页，2026-12-06；单条播放量为发布后几天内的记录快照</span></div>
+    <div class="yt-head">
+      <img src="img/dy-avatar.jpg" alt="超高速历史头像">
+      <div>
+        <b>超高速历史</b>
+        <span>抖音 · <span class="num" style="display:inline">620</span> 粉丝 · <span class="num" style="display:inline">5093</span> 获赞 · <span class="num" style="display:inline">31</span> 条作品 · 累计 <span class="num" style="display:inline">13.9 万+</span> 次播放</span>
+        <p>扁平插画风格，60 秒讲完一个国家的历史。每个国家 16 个时代，配当地乐器风格的配乐；发哪个国家，常常由评论区点名决定。</p>
+      </div>
+      <a class="yt-open" href="https://www.douyin.com/user/MS4wLjABAAAAWnfhhqyIznVoI8nZdY1YJ9J-ndc6h-by_P4T_xyCIvEnH5xR5-R1__0WMT6txUDs">打开主页</a>
+    </div>
+    <div class="yt-sub"><span>播放最高的作品</span></div>
+    <div class="yt-grid">
+      <div><figure><img src="img/dy-v1.jpg" alt=""><figcaption>约 60 秒</figcaption></figure><strong>60秒看完日本1.6万年历史！从绳文到令和</strong><small>5.8 万+ 次播放</small></div>
+      <div><figure><img src="img/dy-v2.jpg" alt=""><figcaption>约 60 秒</figcaption></figure><strong>60秒看完俄罗斯历史！从基辅罗斯到太空时代</strong><small>9000+ 次播放</small></div>
+      <div><figure><img src="img/dy-v3.jpg" alt=""><figcaption>约 60 秒</figcaption></figure><strong>60秒看完英国历史！从巨石阵到脱欧</strong><small>7000+ 次播放</small></div>
+      <div><figure><img src="img/dy-v4.jpg" alt=""><figcaption>约 60 秒</figcaption></figure><strong>60秒看完越南历史！从铜鼓到河粉</strong><small>3800+ 次播放</small></div>
+      <div><figure><img src="img/dy-v5.jpg" alt=""><figcaption>约 60 秒</figcaption></figure><strong>60秒看完中国上下五千年！从夏朝到今天</strong><small>3000+ 次播放</small></div>
+      <div><figure><img src="img/dy-v6.jpg" alt=""><figcaption>约 60 秒</figcaption></figure><strong>60秒看完美国历史！从原住民到今天</strong><small>2400+ 次播放</small></div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card">
+      <span class="big num">2 万+ 播放</span>
+      <h4>Paper Explained · YouTube</h4>
+      <p>英文论文解读频道，58 条视频。根据 Analytics 数据停更转化低的 Shorts，集中做长视频。</p>
+    </div>
+    <div class="card">
+      <span class="big num">13.9 万+ 播放</span>
+      <h4>历史短视频 · 抖音</h4>
+      <p>7 周量产 157 个国家的历史动画，已发布 31 条。</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Yalin Ma · <a href="https://github.com/YalinMa">github.com/YalinMa</a> · 页面中的数字均来自各项目仓库内的评测记录</div></footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="查看大图"><button type="button" id="lbx">关闭</button><img id="lbi" alt=""><p id="lbc"></p></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+
+/* ---------- 对话回放 ---------- */
+const STEPS = [
+  { who:'user', text:'我上周买的那双徒步鞋尺码小了，想退。' },
+  { who:'ai', text:'查到了：订单里的「山径徒步鞋 42 码」已于 3 天前签收。请问鞋子穿过吗？吊牌还在吗？',
+    title:'先查订单，但模型不能决定“查谁的”',
+    steps:[['MCP 工具调用','客服 Agent 通过协议调用商城服务的订单查询，工具是自动发现的，不写死在代码里'],['身份','用户身份由签名令牌传递，模型无法在参数里指定别的用户'],['耗时','单次工具调用约 8 毫秒']],
+    why:'V1 的发现：模型说“找不到订单”，根因是工具做了严格关键词匹配。工具设计的问题会表现成模型答错。' },
+  { who:'user', text:'没穿过，吊牌都在。' },
+  { who:'ai', text:'符合退货条件：签收 7 天内、未穿着、吊牌完整，可以无理由退货。', cite:'依据：售后政策 · 七天无理由退货条款',
+    title:'回答必须带出处，出处要过程序核查',
+    steps:[['混合检索','BM25 + 向量检索售后政策知识库，首条命中率 84%（关键词单独 68%）'],['规则引擎','退货资格由规则引擎判断，模型只负责解释'],['引用核查','程序检查条款编号是否真的被检索到、标题是否对得上']],
+    why:'V2 的发现：“带出处”本身也会被模型编造，核查曾拦下一条编出来的条款编号。' },
+  { who:'confirm' },
+  { who:'sys', text:'退货申请已提交 · 已写入审计日志', gate:true,
+    title:'模型只能提议，用户点了确认，程序才执行',
+    steps:[['确认签名','写操作必须带上用户点击后生成的确认签名，跨服务也要校验'],['防重复','同一笔申请重复提交会被拦下'],['审计日志','谁在什么时候确认了什么，都有记录']],
+    why:'V3 的发现：用户伪造“系统通知”骗过了模型，模型说出了假单号，但数据库零变化。安全靠架构，不靠 prompt。' },
+  { who:'user', text:'这已经是我第二次买到尺码不准的了，我要投诉！', gate:true },
+  { who:'ai', text:'非常抱歉给您带来不好的体验。投诉需要人工专员处理，正在为您转接。', gate:true,
+    title:'投诉和安全问题：规则兜底转人工',
+    steps:[['转人工规则','投诉、安全类问题由程序规则兜底，不只依赖模型自己判断'],['工作台','会话连同之前的对话记录进入人工坐席工作台']],
+    why:'V5 的发现：第一版评分模型把客服“说了转人工”当成“转了人工”，靠 15 段校准对话发现并修正。' },
+  { who:'human', text:'您好，我是人工客服。已为您登记尺码问题的投诉，并补发一张运费券，稍后到账。', gate:true },
+  { who:'sys', text:'人工坐席已将会话交还 AI', gate:true },
+  { who:'user', text:'刚才客服说的运费券，大概什么时候到？', gate:true },
+  { who:'ai', text:'人工客服刚为您补发了运费券，通常很快到账，您可以在“我的优惠券”里查看。退货寄回时可以直接使用。', gate:true,
+    title:'交还之后，AI 要接得上人工说过的话',
+    steps:[['上下文补全','人工坐席的回复被作为上下文补进 AI 的对话历史'],['平滑交还','用户不需要把问题重新说一遍']],
+    why:'V6 的发现：人工的话原本不在 AI 的对话历史里，交还后 AI 会“失忆”。' }
+];
+let confirmed = false;
+const NAMES = { ai:'AI 客服', user:'用户', human:'人工坐席' };
+function showTrace(s){
+  const t = $('#trace');
+  if (!s){ t.innerHTML = '<h4>幕后过程</h4><p class="t-title">点击左侧任意一条 AI 回复</p><p class="why" style="border-color:var(--line)">然后点“确认提交”，看退货之后的转人工与交还 AI。</p>'; return; }
+  t.innerHTML = '<h4>幕后过程</h4><p class="t-title">' + s.title + '</p><ol>' + s.steps.map(x => '<li><b>' + x[0] + '</b>' + x[1] + '</li>').join('') + '</ol><p class="why">' + s.why + '</p>';
+}
+function renderChat(sel){
+  const c = $('#chat'); c.innerHTML = '';
+  STEPS.forEach((s, i) => {
+    if (s.gate && !confirmed) return;
+    let n;
+    if (s.who === 'confirm'){
+      n = el('div', 'confirm', '<b>请确认退货申请</b><dl><dt>商品</dt><dd>山径徒步鞋 42 码</dd><dt>方式</dt><dd>七天无理由退货，原路退款</dd></dl>');
+      const b = el('button', '', confirmed ? '已确认' : '确认提交'); b.type = 'button'; b.disabled = confirmed;
+      b.onclick = () => { confirmed = true; renderChat(i + 1); };
+      n.appendChild(b);
+    } else if (s.title){
+      n = el('button', 'msg ' + s.who + (sel === i ? ' on' : ''), (NAMES[s.who] ? '<small>' + NAMES[s.who] + ' · 点击看幕后</small>' : '') + s.text + (s.cite ? '<br><span class="cite">' + s.cite + '</span>' : ''));
+      n.type = 'button'; n.onclick = () => renderChat(i);
+    } else {
+      n = el('div', 'msg ' + s.who, (NAMES[s.who] ? '<small>' + NAMES[s.who] + '</small>' : '') + s.text);
+    }
+    c.appendChild(n);
+  });
+  showTrace(sel != null ? STEPS[sel] : null);
+}
+$('#replay').onclick = () => { confirmed = false; renderChat(3); };
+renderChat(3);
+
+/* ---------- 版本迭代 ---------- */
+const VERS = [
+  ['V0','客服人设 prompt、多轮对话、多模型对比','同一份 prompt，模型差异比预想的大：某模型在 14 个场景里有 9 处编造政策。'],
+  ['V1','手写 agent loop，订单、物流、售后查询工具，按登录用户隔离数据','模型说“找不到您的订单”，原因是工具做了严格关键词匹配。工具设计的问题，会表现成模型答错。'],
+  ['V2','售后政策知识库、混合检索、回答注明出处','“带出处”也会被编造，于是加了程序核查。给文档补一个同义词，比换检索算法提升更多。'],
+  ['V3','代用户提交退换货：规则引擎判断资格、用户确认、防重复提交、审计日志、转人工兜底','模型被伪造的“系统通知”骗到，说出了假单号。但执行权不在模型手里，数据没有任何变化。'],
+  ['V4','商城拆成独立 MCP 服务，签名令牌传身份，确认签名保护写操作','用已有的 44 个场景做回归测试，证明重构没有改坏任何功能。'],
+  ['V5','模型评分、评分模型校准、链路追踪、可视化评测报告','两个评分模型校准均 15/15。在自动检查全部通过的对话里，评分又找出 4 个真实问题。'],
+  ['V6','商城前台、人工坐席工作台、用户反馈、运营数据','人工的话不在 AI 的对话历史里，交还 AI 时要把它作为上下文补上，否则 AI 会“失忆”。']
+];
+function renderV(k){
+  $('#vtabs').innerHTML = '';
+  VERS.forEach((v, i) => { const b = el('button', '', v[0]); b.type = 'button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected', i === k); b.onclick = () => renderV(i); $('#vtabs').appendChild(b); });
+  $('#vpanel').innerHTML = '<div><span>这一版做了什么</span><p>' + VERS[k][1] + '</p></div><div><span>关键发现</span><p>' + VERS[k][2] + '</p></div>';
+}
+renderV(3);
+
+/* ---------- RAG 策略 ---------- */
+const STAGES = ['追问改写','向量检索','BM25','RRF 融合','重排','拒答闸门','大模型生成','引用校验'];
+const STRATS = [
+  { name:'纯向量（v0.1）', pass:79, hit:'86%', mrr:'0.824', qa:'87%', rej:'14%', on:[1,5,6,7], add:[] },
+  { name:'+ 追问改写', pass:82, hit:'89%', mrr:'0.852', on:[0,1,5,6,7], add:[0] },
+  { name:'+ BM25 混合检索', pass:90, hit:'94%', mrr:'0.874', on:[0,1,2,3,5,6,7], add:[2,3] },
+  { name:'+ 重排 + 文档生命周期（v0.4）', pass:97, hit:'97%', mrr:'0.943', qa:'97%', rej:'3%', on:[0,1,2,3,4,5,6,7], add:[4] }
+];
+function renderRag(k){
+  $('#bars').innerHTML = '';
+  STRATS.forEach((s, i) => {
+    const b = el('button', 'bar', '<span>' + s.name + '</span><i style="--v:' + s.pass + '%"></i><span class="num">' + s.pass + '%</span>');
+    b.type = 'button'; b.setAttribute('aria-pressed', i === k); b.onclick = () => renderRag(i); $('#bars').appendChild(b);
+  });
+  const s = STRATS[k];
+  $('#pipe').innerHTML = STAGES.map((n, i) => '<li class="' + (s.on.includes(i) ? 'lit' : '') + (s.add.includes(i) ? ' new' : '') + '">' + n + '</li>').join('');
+  const st = [['检索通过率', s.pass + '%'], ['Hit@5', s.hit], ['MRR', s.mrr]];
+  if (s.qa) st.push(['完整问答通过率', s.qa], ['误拒率', s.rej]);
+  $('#rstats').innerHTML = st.map(x => '<div><span>' + x[0] + '</span><b class="num">' + x[1] + '</b></div>').join('');
+}
+renderRag(3);
+
+/* ---------- 大图 ---------- */
+document.querySelectorAll('.shots button').forEach(b => b.onclick = () => {
+  $('#lbi').src = b.dataset.src; $('#lbc').textContent = b.querySelector('span').textContent; $('#lb').classList.add('open'); $('#lbx').focus();
+});
+const closeLb = () => $('#lb').classList.remove('open');
+$('#lbx').onclick = closeLb;
+$('#lb').onclick = e => { if (e.target.id === 'lb') closeLb(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
