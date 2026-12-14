@@ -181,11 +181,20 @@ button.msg.on{border-color:var(--accent);background:var(--accent-soft)}
 .card .shots{display:block;margin:-8px -8px 4px}
 .card .shots button{width:100%}
 .card .shots img{box-shadow:none;border:1px solid var(--line)}
-.duo{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:26px;align-items:start}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
 @media (max-width:860px){.duo{grid-template-columns:1fr}}
-.card .shots.trio{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:-6px -6px 8px}
-.card .shots.trio button:first-child{grid-column:1/-1}
-.card .store{align-self:flex-start;margin-top:8px}
+.card .shots.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 0}
+.card .shots.pair span{font-size:12.5px;padding-top:6px}
+.flowbox{margin:-8px -8px 0;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vw,26px);padding:16px clamp(12px,2vw,24px);overflow:hidden}
+.flow small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.flow ol{display:flex;flex-wrap:wrap;gap:8px 0;margin:0;padding:0;list-style:none;align-items:center}
+.card .flow li{padding:5px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--ink);line-height:1.5;box-shadow:0 1px 2px rgba(80,60,30,.06);white-space:nowrap}
+.card .flow li::before{display:none}
+.card .flow li+li{margin-left:22px;position:relative}
+.card .flow li+li::after{content:"→";position:absolute;left:-19px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.card .flow li.hot{background:var(--hl);border-color:var(--ink);color:#2b2621}
+.shotcap{font-size:13.5px;color:var(--muted);line-height:1.6;padding:0 0 0 0;margin:-2px -4px 4px}
+@media (max-width:520px){.flowbox{aspect-ratio:auto}}
 table{border-collapse:collapse;width:100%;font-size:14px}
 .scroll{overflow-x:auto}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -356,26 +365,30 @@ footer p{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
   <h2>自己做的应用，和整理出来的工作流</h2>
   <div class="duo">
     <div class="card">
-      <div class="shots trio">
-        <button type="button" data-src="img/beside-1.jpg"><img src="img/beside-1.jpg" alt="Beside 在浏览器侧边栏里记购物清单"><span>边看网页边记，不用切窗口</span></button>
-        <button type="button" data-src="img/beside-4.jpg"><img src="img/beside-4.jpg" alt="Beside 全屏模式"><span>要专心写，一键全屏</span></button>
-        <button type="button" data-src="img/beside-5.jpg"><img src="img/beside-5.jpg" alt="Beside 的笔记是本地 Markdown 文件"><span>笔记就是你自己的文件</span></button>
-      </div>
+      <div class="shots"><button type="button" data-src="img/beside-1.jpg"><img src="img/beside-1.jpg" alt="Beside 在浏览器侧边栏里记购物清单"><span>边看网页边记，不用切窗口</span></button></div>
       <span class="big">已上架 Chrome 应用商店</span>
       <h4>Beside · 贴在手边的速记本</h4>
       <p>Chrome 侧边栏插件 + Windows / Mac 桌面版，读写同一个文件夹。从想法、开发到过审上架，都是我用 AI 编程工具一个人跑完的。</p>
       <ul><li>笔记就是本地的 Markdown 文件，不用注册账号</li><li>文件夹放进网盘即可跨设备同步；两边都改过时，两份都留着</li></ul>
-      <a class="yt-open store" href="https://chromewebstore.google.com/detail/beside/caibipnofmmilfglgdjcbhmoeigbebji">去 Chrome 应用商店看看 ↗</a>
+      <div class="shots pair">
+        <button type="button" data-src="img/beside-4.jpg"><img src="img/beside-4.jpg" alt="Beside 全屏模式"><span>要专心写，一键全屏</span></button>
+        <button type="button" data-src="img/beside-5.jpg"><img src="img/beside-5.jpg" alt="Beside 的笔记是本地 Markdown 文件"><span>笔记就是你自己的文件</span></button>
+      </div>
+      <p class="foot"><a href="https://chromewebstore.google.com/detail/beside/caibipnofmmilfglgdjcbhmoeigbebji">去 Chrome 应用商店看看 ↗</a></p>
     </div>
     <div class="card">
-      <span class="big num">20 + 20</span>
+      <div class="flowbox" role="img" aria-label="两个示例工作流的步骤示意">
+        <div class="flow"><small>Dify · 18 人工审批后回复</small><ol><li>收到工单</li><li>AI 起草回复</li><li class="hot">人工审批，流程暂停</li><li>批准后发送</li></ol></div>
+        <div class="flow"><small>n8n · 10 错误处理与告警</small><ol><li>调用接口</li><li>失败自动重试</li><li class="hot">还不行，走错误分支</li><li>发告警</li></ol></div>
+      </div>
+      <span class="shotcap">Cookbook 里的两个例子：该停下来等人的地方，流程就停</span>
+      <span class="big">20 + 20 个工作流</span>
       <h4>Dify Cookbook 与 n8n Cookbook</h4>
       <p>流程类需求，我会先用这类现成工具验证。做过的例子整理成了 40 个可导入的工作流，每个都有中英文分步说明。</p>
       <ul><li>客服工单分流、人工审批后再继续</li><li>子工作流复用、接口出错时的重试与告警</li><li>n8n 有 16 个不用任何账号或 Key；Dify 配好一个聊天模型就能跑大部分</li></ul>
-      <p class="foot"><a href="https://github.com/YalinMa/dify-cookbook">dify-cookbook</a> · <a href="https://github.com/YalinMa/n8n-cookbook">n8n-cookbook</a></p>
+      <p class="foot"><a href="https://github.com/YalinMa/dify-cookbook">dify-cookbook ↗</a>　<a href="https://github.com/YalinMa/n8n-cookbook">n8n-cookbook ↗</a></p>
     </div>
-  </div>
-</div></section>
+  </div></section>
 
 <!-- ============ 内容管线 ============ -->
 <section id="content"><div class="wrap">
@@ -383,25 +396,25 @@ footer p{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
   <h2>做内容也一样：先看数据，再决定加码还是停掉</h2>
   <p class="lede">我用 Claude Code 和 Codex 把素材、成片、发布和数据复盘串成一条线，省下来的时间用来判断两件事：内容有没有人看，下一步该做什么。</p>
   <div class="yt">
-    <div class="yt-bar"><span>YouTube 频道预览 · 点封面看视频</span><span>数据取自频道公开页面，2026-12-06</span></div>
+    <div class="yt-bar"><span>YouTube 频道预览 · 点封面看视频</span><span>数据取自频道公开页面，2026-12-14</span></div>
     <img class="yt-banner" src="img/yt-banner.jpg" alt="Paper Explained 频道横幅">
     <div class="yt-head">
       <img src="img/yt-avatar.jpg" alt="Paper Explained 头像">
       <div>
         <b>Paper Explained</b>
-        <span>@PaperExplainedTV · <span class="num" style="display:inline">381</span> 位订阅者 · <span class="num" style="display:inline">58</span> 个视频</span>
+        <span>@PaperExplainedTV · <span class="num" style="display:inline">480</span> 位订阅者 · <span class="num" style="display:inline">61</span> 个视频</span>
         <p>一期讲一篇论文，用动画把问题、方法、公式和实验讲明白。图表用论文里的原始数据，每条都配英文字幕和原文链接。</p>
       </div>
       <a class="yt-open" href="https://www.youtube.com/@paperexplainedtv">打开频道</a>
     </div>
     <div class="yt-sub"><span>最受欢迎的视频</span></div>
     <div class="yt-grid">
-      <a href="https://www.youtube.com/watch?v=dMWzOf9VwD4"><figure><img src="img/yt-v1.jpg" alt=""><figcaption>14:46</figcaption></figure><strong>Attention Is All You Need, Visually Explained | How Transformers Work</strong><small>1.5 万次观看</small></a>
-      <a href="https://www.youtube.com/watch?v=ya0_dHe4pYI"><figure><img src="img/yt-v2.jpg" alt=""><figcaption>16:10</figcaption></figure><strong>Train Your Own ChatGPT for $92 | Small Language Models &amp; nanochat Explained</strong><small>580 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=dMWzOf9VwD4"><figure><img src="img/yt-v1.jpg" alt=""><figcaption>14:46</figcaption></figure><strong>Attention Is All You Need, Visually Explained | How Transformers Work</strong><small>2 万次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=ya0_dHe4pYI"><figure><img src="img/yt-v2.jpg" alt=""><figcaption>16:10</figcaption></figure><strong>Train Your Own ChatGPT for $92 | Small Language Models &amp; nanochat Explained</strong><small>588 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=J0dSLLD-fIQ"><figure><img src="img/yt-v4.jpg" alt=""><figcaption>14:20</figcaption></figure><strong>BERT Explained Visually | How Masked Language Models Learned to Read Both Ways</strong><small>403 次观看</small></a>
       <a href="https://www.youtube.com/watch?v=qT4SXTItrLI"><figure><img src="img/yt-v3.jpg" alt=""><figcaption>16:01</figcaption></figure><strong>One Straight Line Predicts How Good an AI Will Be | Scaling Laws Explained</strong><small>373 次观看</small></a>
-      <a href="https://www.youtube.com/watch?v=J0dSLLD-fIQ"><figure><img src="img/yt-v4.jpg" alt=""><figcaption>14:20</figcaption></figure><strong>BERT Explained Visually | How Masked Language Models Learned to Read Both Ways</strong><small>369 次观看</small></a>
-      <a href="https://www.youtube.com/watch?v=SA-5Vjof3t8"><figure><img src="img/yt-v5.jpg" alt=""><figcaption>16:10</figcaption></figure><strong>How a Trillion-Parameter Model Uses Only a Sliver of Itself | Mixture of Experts Explained</strong><small>247 次观看</small></a>
-      <a href="https://www.youtube.com/watch?v=insHgcdKhrM"><figure><img src="img/yt-v6.jpg" alt=""><figcaption>14:51</figcaption></figure><strong>RoPE Explained Visually | Rotary Position Embedding (RoFormer)</strong><small>226 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=SA-5Vjof3t8"><figure><img src="img/yt-v5.jpg" alt=""><figcaption>16:10</figcaption></figure><strong>How a Trillion-Parameter Model Uses Only a Sliver of Itself | Mixture of Experts Explained</strong><small>255 次观看</small></a>
+      <a href="https://www.youtube.com/watch?v=insHgcdKhrM"><figure><img src="img/yt-v6.jpg" alt=""><figcaption>14:51</figcaption></figure><strong>RoPE Explained Visually | Rotary Position Embedding (RoFormer)</strong><small>253 次观看</small></a>
     </div>
   </div>
   <div class="yt">
