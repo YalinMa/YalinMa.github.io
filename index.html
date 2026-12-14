@@ -181,6 +181,11 @@ button.msg.on{border-color:var(--accent);background:var(--accent-soft)}
 .card .shots{display:block;margin:-8px -8px 4px}
 .card .shots button{width:100%}
 .card .shots img{box-shadow:none;border:1px solid var(--line)}
+.duo{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:26px;align-items:start}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.card .shots.trio{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:-6px -6px 8px}
+.card .shots.trio button:first-child{grid-column:1/-1}
+.card .store{align-self:flex-start;margin-top:8px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 .scroll{overflow-x:auto}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -349,20 +354,18 @@ footer p{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
 <section id="workflows"><div class="wrap">
   <div class="tag"><b>03</b><span><em>实践</em>独立应用与开源</span></div>
   <h2>自己做的应用，和整理出来的工作流</h2>
-  <div class="grid3">
+  <div class="duo">
     <div class="card">
-      <div class="shots"><button type="button" data-src="img/beside.jpg"><img src="img/beside.jpg" alt="Beside 侧边栏笔记"><span>Beside：边看网页边记，不用切窗口</span></button></div>
-      <div style="display:contents">
-        <h4>Beside · 贴在手边的速记本</h4>
-        <p>Chrome 侧边栏插件 + Windows / Mac 桌面版，读写同一个文件夹。</p>
-        <ul><li>笔记就是本地的 Markdown 文件，不用注册账号</li><li>文件夹放进网盘即可跨设备同步；两边都改过时，两份都留着</li></ul>
+      <div class="shots trio">
+        <button type="button" data-src="img/beside-1.jpg"><img src="img/beside-1.jpg" alt="Beside 在浏览器侧边栏里记购物清单"><span>边看网页边记，不用切窗口</span></button>
+        <button type="button" data-src="img/beside-4.jpg"><img src="img/beside-4.jpg" alt="Beside 全屏模式"><span>要专心写，一键全屏</span></button>
+        <button type="button" data-src="img/beside-5.jpg"><img src="img/beside-5.jpg" alt="Beside 的笔记是本地 Markdown 文件"><span>笔记就是你自己的文件</span></button>
       </div>
-    </div>
-    <div class="card">
-      <span class="big num">2 款上架</span>
-      <h4>PageTap 与 Wallify</h4>
-      <p>用 AI 编程工具独立开发，从想法、开发到过审上架都是自己跑完的。</p>
-      <ul><li><b>PageTap</b>：翻页器（iOS / Mac）</li><li><b>Wallify</b>：壁纸应用（iOS / Mac）</li></ul>
+      <span class="big">已上架 Chrome 应用商店</span>
+      <h4>Beside · 贴在手边的速记本</h4>
+      <p>Chrome 侧边栏插件 + Windows / Mac 桌面版，读写同一个文件夹。从想法、开发到过审上架，都是我用 AI 编程工具一个人跑完的。</p>
+      <ul><li>笔记就是本地的 Markdown 文件，不用注册账号</li><li>文件夹放进网盘即可跨设备同步；两边都改过时，两份都留着</li></ul>
+      <a class="yt-open store" href="https://chromewebstore.google.com/detail/beside/caibipnofmmilfglgdjcbhmoeigbebji">去 Chrome 应用商店看看 ↗</a>
     </div>
     <div class="card">
       <span class="big num">20 + 20</span>
